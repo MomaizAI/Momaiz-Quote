@@ -263,17 +263,31 @@
     }
 
     .composer textarea {
-      padding-right: 52px;
+      padding-right: 54px;
+      padding-bottom: 34px;
       margin: 0;
       resize: none;
     }
+
+    .mic-status {
+      position: absolute;
+      left: 14px;
+      bottom: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-sub);
+      pointer-events: none;
+    }
+
+    .mic-status.live { color: #dc2626; }
+    .mic-status.busy { color: var(--accent); }
 
     .mic-fab {
       position: absolute;
       right: 10px;
       bottom: 10px;
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 12px;
       border: 1px solid var(--line);
       background: #ffffff;
@@ -382,7 +396,7 @@
 
     .btn-sec:active { transform: translateY(2px); box-shadow: none; }
 
-    /* SLIDE-OVER DRAWERS (PROGRESSIVE DISCLOSURE) */
+    /* SLIDE-OVER DRAWERS */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -520,9 +534,10 @@
       </div>
 
       <div class="composer">
-        <textarea id="notes" rows="3" placeholder="Describe the job or tap the mic to speak..."></textarea>
-        <button type="button" class="mic-fab" id="micBtn" title="Start or stop voice recording">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <textarea id="notes" rows="4" placeholder="Describe the job or tap the mic to speak..."></textarea>
+        <span class="mic-status" id="micStatus">Tap mic to dictate</span>
+        <button type="button" class="mic-fab" id="micBtn" title="Record or stop voice note">
+          <svg id="micSvg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
             <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
             <line x1="12" y1="19" x2="12" y2="23"></line>
@@ -621,6 +636,8 @@
     const removeImgBtn = document.getElementById("removeImgBtn");
     const notesInput = document.getElementById("notes");
     const micBtn = document.getElementById("micBtn");
+    const micSvg = document.getElementById("micSvg");
+    const micStatus = document.getElementById("micStatus");
     const generateBtn = document.getElementById("generateBtn");
     const loadingText = document.getElementById("loadingText");
     const resultCard = document.getElementById("resultCard");
@@ -641,8 +658,15 @@
 
     let currentNiche = "Home Trades";
     let imageDataUrl = null;
+
+    // WHISPER AUDIO RECORDER STATE
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let activeStream = null;
     let isRecording = false;
-    let recognition = null;
+
+    const MIC_ICON_SVG = `<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line>`;
+    const STOP_ICON_SVG = `<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"></rect>`;
 
     // NICHE SWITCHER
     nichePills.forEach(pill => {
@@ -731,41 +755,112 @@
       photoTrigger.style.display = "flex";
     });
 
-    // START / STOP VOICE RECORDING
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    function stopMic() {
-      isRecording = false;
-      micBtn.classList.remove("recording");
-    }
+    // RELIABLE GROQ WHISPER VOICE-TO-TEXT (WORKS IN IOS SAFARI & HOME SCREEN PWA)
+    async function transcribeAudioBlob(blob, mimeType) {
+      const key = apiKeyInput.value.trim();
+      if (!key) {
+        settingsModal.classList.add("open");
+        micStatus.textContent = "Add Groq key first";
+        micStatus.className = "mic-status";
+        return;
+      }
 
-    if (SpeechRecognition) {
-      micBtn.addEventListener("click", () => {
-        if (isRecording && recognition) {
-          try { recognition.stop(); } catch (e) {}
-          stopMic();
-          return;
+      micStatus.textContent = "Transcribing voice...";
+      micStatus.className = "mic-status busy";
+      micBtn.disabled = true;
+
+      try {
+        const ext = mimeType.includes("mp4") ? "m4a" : "webm";
+        const formData = new FormData();
+        formData.append("file", blob, `voice.${ext}`);
+        formData.append("model", "whisper-large-v3-turbo");
+        formData.append("response_format", "json");
+
+        const res = await fetch("https://api.groq.com/openai/v1/audio/transcriptions", {
+          method: "POST",
+          headers: { "Authorization": `Bearer ${key}` },
+          body: formData
+        });
+
+        const data = await res.json();
+        if (data.error) throw new Error(data.error.message);
+
+        const spoken = (data.text || "").trim();
+        if (spoken) {
+          notesInput.value = notesInput.value ? `${notesInput.value.trim()} ${spoken}` : spoken;
+          micStatus.textContent = "Transcribed";
+        } else {
+          micStatus.textContent = "No speech detected";
         }
-        recognition = new SpeechRecognition();
-        recognition.continuous = false;
-        recognition.interimResults = false;
-        recognition.lang = "en-US";
-
-        recognition.onstart = () => {
-          isRecording = true;
-          micBtn.classList.add("recording");
-        };
-        recognition.onresult = (e) => {
-          const t = e.results[0][0].transcript;
-          notesInput.value = (notesInput.value + " " + t).trim();
-        };
-        recognition.onerror = () => stopMic();
-        recognition.onend = () => stopMic();
-
-        try { recognition.start(); } catch (e) { stopMic(); }
-      });
-    } else {
-      micBtn.style.display = "none";
+      } catch (err) {
+        micStatus.textContent = "Mic error: " + err.message;
+      } finally {
+        micBtn.disabled = false;
+        micStatus.className = "mic-status";
+        setTimeout(() => {
+          if (!isRecording) micStatus.textContent = "Tap mic to dictate";
+        }, 2500);
+      }
     }
+
+    micBtn.addEventListener("click", async () => {
+      // STOP RECORDING AND TRANSCRIBE IMMEDIATELY
+      if (isRecording && mediaRecorder) {
+        isRecording = false;
+        micBtn.classList.remove("recording");
+        micSvg.innerHTML = MIC_ICON_SVG;
+        mediaRecorder.stop();
+        if (activeStream) {
+          activeStream.getTracks().forEach(track => track.stop());
+          activeStream = null;
+        }
+        return;
+      }
+
+      // START RECORDING
+      const key = apiKeyInput.value.trim();
+      if (!key) {
+        settingsModal.classList.add("open");
+        return;
+      }
+
+      try {
+        activeStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+
+        const preferredMime = MediaRecorder.isTypeSupported("audio/mp4")
+          ? "audio/mp4"
+          : (MediaRecorder.isTypeSupported("audio/webm") ? "audio/webm" : "");
+
+        mediaRecorder = preferredMime
+          ? new MediaRecorder(activeStream, { mimeType: preferredMime })
+          : new MediaRecorder(activeStream);
+
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) audioChunks.push(e.data);
+        };
+
+        mediaRecorder.onstop = () => {
+          const finalMime = mediaRecorder.mimeType || preferredMime || "audio/mp4";
+          const audioBlob = new Blob(audioChunks, { type: finalMime });
+          if (audioBlob.size > 500) {
+            transcribeAudioBlob(audioBlob, finalMime);
+          } else {
+            micStatus.textContent = "Tap mic to dictate";
+            micStatus.className = "mic-status";
+          }
+        };
+
+        mediaRecorder.start();
+        isRecording = true;
+        micBtn.classList.add("recording");
+        micSvg.innerHTML = STOP_ICON_SVG;
+        micStatus.textContent = "Listening... Tap square to stop";
+        micStatus.className = "mic-status live";
+      } catch (err) {
+        alert("Allow microphone access in Safari Settings to record voice notes.");
+      }
+    });
 
     // HISTORY RENDER
     function renderHistory() {
@@ -823,9 +918,12 @@
 
     // GENERATE QUOTE
     generateBtn.addEventListener("click", async () => {
-      if (isRecording && recognition) {
-        try { recognition.stop(); } catch (e) {}
-        stopMic();
+      if (isRecording && mediaRecorder) {
+        isRecording = false;
+        micBtn.classList.remove("recording");
+        micSvg.innerHTML = MIC_ICON_SVG;
+        mediaRecorder.stop();
+        if (activeStream) activeStream.getTracks().forEach(t => t.stop());
       }
 
       const key = apiKeyInput.value.trim();
