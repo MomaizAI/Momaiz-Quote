@@ -4,115 +4,588 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Momaiz Quote | Momaiz Systems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: #0b0f17; color: #f1f5f9; padding: 16px; }
-    .container { max-width: 520px; margin: 0 auto; }
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-    .brand { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; color: #ffffff; }
-    .brand span { color: #38bdf8; }
-    .tag { font-size: 11px; background: #1e293b; color: #94a3b8; padding: 4px 8px; border-radius: 6px; font-weight: 600; }
-    .card { background: #131a26; border: 1px solid #1e293b; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
-    label { display: block; font-size: 12px; font-weight: 600; color: #94a3b8; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
-    input, textarea, select {
-      width: 100%; background: #0b0f17; border: 1px solid #334155; color: #fff;
-      padding: 12px; border-radius: 10px; font-size: 15px; margin-bottom: 12px;
+    :root {
+      --bg-canvas: #eef2f7;
+      --card-surface: #ffffff;
+      --ink-primary: #0f172a;
+      --ink-secondary: #475569;
+      --ink-muted: #94a3b8;
+      --accent-blue: #1d4ed8;
+      --accent-blue-dark: #1e3a8a;
+      --accent-gold: #f59e0b;
+      --accent-gold-dark: #b45309;
+      --accent-emerald: #059669;
+      --accent-emerald-dark: #065f46;
+      --border-light: #e2e8f0;
     }
-    input:focus, textarea:focus, select:focus { outline: none; border-color: #38bdf8; }
-    .row { display: flex; gap: 10px; }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top right, #ffffff 0%, #eef2f7 55%, #e2e8f0 100%);
+      color: var(--ink-primary);
+      padding: 18px 16px 48px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* SLEEK 3D HEADER */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding: 6px 2px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-3d {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+      box-shadow:
+        0 6px 14px rgba(15, 23, 42, 0.22),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25),
+        0 3px 0 #020617;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-3d::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.18) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .logo-letter {
+      font-weight: 800;
+      font-size: 21px;
+      background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -1px;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      color: var(--ink-primary);
+      line-height: 1.1;
+    }
+
+    .brand-title span {
+      color: var(--accent-blue);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .pro-badge {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06), 0 2px 0 #cbd5e1;
+      color: var(--ink-primary);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    /* 3D ELEVATED CARDS */
+    .card {
+      background: var(--card-surface);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow:
+        0 14px 30px -8px rgba(15, 23, 42, 0.09),
+        0 4px 10px -2px rgba(15, 23, 42, 0.04),
+        0 3px 0 #dbe3ee;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .step-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(29, 78, 216, 0.35);
+    }
+
+    /* RECESSED 3D INPUTS */
+    input[type="text"],
+    input[type="password"],
+    textarea,
+    select {
+      width: 100%;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      color: var(--ink-primary);
+      padding: 13px 14px;
+      border-radius: 13px;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.04);
+      transition: all 0.18s ease;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.12), inset 0 1px 2px rgba(15, 23, 42, 0.02);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 10px;
+    }
+
+    /* TACTILE PHOTO DROPZONE */
+    .photo-zone {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 2px dashed #94a3b8;
+      border-radius: 15px;
+      padding: 18px 14px;
+      margin-bottom: 16px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .photo-zone:active {
+      transform: scale(0.99);
+      border-color: var(--accent-blue);
+      background: #eff6ff;
+    }
+
+    .photo-zone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+    }
+
+    .cam-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08), 0 2px 0 #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+      color: var(--accent-blue);
+    }
+
+    .photo-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .photo-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    #preview {
+      width: 100%;
+      max-height: 230px;
+      object-fit: cover;
+      border-radius: 14px;
+      display: none;
+      margin-bottom: 16px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.14);
+    }
+
+    /* HEAVY 3D BEVEL BUTTONS */
     .btn {
-      width: 100%; padding: 14px; border: none; border-radius: 10px; font-size: 15px;
-      font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%;
+      padding: 15px 18px;
+      border: none;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      position: relative;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
-    .btn-primary { background: #0284c7; color: #fff; }
-    .btn-primary:active { background: #0369a1; }
-    .btn-mic { background: #1e293b; color: #38bdf8; border: 1px solid #334155; margin-bottom: 12px; }
-    .btn-mic.recording { background: #7f1d1d; color: #fca5a5; border-color: #ef4444; }
-    .btn-copy { background: #10b981; color: #052e16; margin-top: 12px; }
-    #preview { width: 100%; max-height: 220px; object-fit: cover; border-radius: 10px; display: none; margin-bottom: 12px; border: 1px solid #334155; }
-    .quote-box {
-      background: #0b0f17; border: 1px solid #334155; border-radius: 10px; padding: 14px;
-      white-space: pre-wrap; font-size: 14px; line-height: 1.55; color: #e2e8f0;
+
+    .btn-mic {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: var(--ink-primary);
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 4px 0 #cbd5e1, 0 8px 16px rgba(15, 23, 42, 0.06);
+      margin-bottom: 12px;
     }
-    .status { font-size: 13px; color: #38bdf8; text-align: center; margin: 8px 0; display: none; }
-    .small-note { font-size: 11px; color: #64748b; margin-top: -6px; margin-bottom: 12px; }
+
+    .btn-mic:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #cbd5e1, 0 3px 6px rgba(15, 23, 42, 0.06);
+    }
+
+    .btn-mic.recording {
+      background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
+      color: #ffffff;
+      border-color: #b91c1c;
+      box-shadow: 0 4px 0 #991b1b, 0 0 0 5px rgba(239, 68, 68, 0.22);
+      animation: pulseRing 1.3s infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 4px 0 #991b1b, 0 0 0 0 rgba(239, 68, 68, 0.45); }
+      70% { box-shadow: 0 4px 0 #991b1b, 0 0 0 10px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 4px 0 #991b1b, 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+      box-shadow:
+        0 5px 0 var(--accent-blue-dark),
+        0 12px 24px rgba(29, 78, 216, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      margin-top: 4px;
+    }
+
+    .btn-primary:active {
+      transform: translateY(4px);
+      box-shadow:
+        0 1px 0 var(--accent-blue-dark),
+        0 4px 10px rgba(29, 78, 216, 0.3);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-copy {
+      background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 0 var(--accent-emerald-dark), 0 10px 20px rgba(5, 150, 105, 0.28);
+    }
+
+    .btn-copy:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--accent-emerald-dark);
+    }
+
+    .btn-pdf {
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #020617, 0 10px 20px rgba(15, 23, 42, 0.2);
+    }
+
+    .btn-pdf:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #020617;
+    }
+
+    /* ESTIMATE OUTPUT SHEET */
+    .quote-sheet {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-top: 5px solid var(--accent-gold);
+      border-radius: 14px;
+      padding: 18px;
+      white-space: pre-wrap;
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--ink-primary);
+      font-weight: 500;
+      box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .status {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-blue);
+      text-align: center;
+      margin-top: 12px;
+      display: none;
+    }
+
+    .key-toggle {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-blue);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 4px 9px;
+      border-radius: 99px;
+      cursor: pointer;
+    }
+
+    .slide-in {
+      animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* CLEAN PRINT / PDF STYLING */
+    @media print {
+      body { background: #fff; padding: 0; }
+      header, #setupCard, #inputCard, .action-row { display: none !important; }
+      .card { box-shadow: none; border: none; padding: 0; }
+      .quote-sheet { border: 1px solid #ddd; box-shadow: none; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div>
-        <div class="brand">MOMAIZ <span>QUOTE</span></div>
-        <div style="font-size: 11px; color: #64748b;">by Momaiz Systems</div>
+      <div class="brand-wrap">
+        <div class="logo-3d">
+          <span class="logo-letter">M</span>
+        </div>
+        <div>
+          <div class="brand-title">MOMAIZ <span>QUOTE</span></div>
+          <div class="brand-sub">Momaiz Systems • Field AI</div>
+        </div>
       </div>
-      <div class="tag">10-SEC FIELD AI</div>
+      <div class="pro-badge">
+        <span class="status-dot"></span>
+        LIVE PRO
+      </div>
     </header>
 
-    <!-- API KEY SETUP -->
-    <div class="card">
-      <label>1. Free Groq AI Key (Saved Only on Your Phone)</label>
-      <input type="password" id="apiKey" placeholder="Paste your gsk_... key here once" />
-      <div class="small-note">Get yours free at console.groq.com</div>
+    <!-- COLLAPSIBLE API KEY CARD -->
+    <div class="card" id="setupCard" style="padding: 14px 18px;">
+      <div class="step-header" style="margin-bottom: 0;">
+        <div class="step-label">
+          <span class="step-num" style="background: linear-gradient(135deg, #f59e0b, #d97706);">✓</span>
+          <span id="keyStatusText">AI Engine Connected</span>
+        </div>
+        <button type="button" class="key-toggle" id="toggleKeyBtn">Edit Key</button>
+      </div>
+      <div id="keyDrawer" style="margin-top: 12px; display: none;">
+        <input type="password" id="apiKey" placeholder="Paste your gsk_... Groq API key" style="margin-bottom: 6px;" />
+        <div style="font-size: 11px; color: var(--ink-secondary); font-weight: 600;">Stored securely on this device only.</div>
+      </div>
     </div>
 
-    <!-- JOB DETAILS -->
-    <div class="card">
-      <label>2. Trade & Company Name</label>
+    <!-- MAIN CONTRACTOR WORKSPACE -->
+    <div class="card" id="inputCard">
+      <div class="step-header">
+        <div class="step-label"><span class="step-num">1</span> Trade & Contractor Brand</div>
+      </div>
       <div class="row">
         <select id="trade">
+          <option value="Plumbing">Plumbing</option>
           <option value="Roofing">Roofing</option>
           <option value="HVAC">HVAC</option>
-          <option value="Plumbing">Plumbing</option>
+          <option value="Electrical">Electrical</option>
           <option value="Remodeling">Remodeling</option>
           <option value="Landscaping">Landscaping</option>
         </select>
-        <input type="text" id="companyName" placeholder="Client Company Name" value="Loudoun Pro Trades" />
+        <input type="text" id="companyName" placeholder="Company Name" value="Loudoun Pro Trades" />
       </div>
 
-      <label>3. Snap Job-Site Photo (Optional)</label>
-      <input type="file" id="photoInput" accept="image/*" capture="environment" />
+      <div class="step-header">
+        <div class="step-label"><span class="step-num">2</span> Job-Site Photo</div>
+        <span style="font-size: 11px; font-weight: 700; color: var(--ink-muted);">AI VISION</span>
+      </div>
+      <div class="photo-zone">
+        <input type="file" id="photoInput" accept="image/*" capture="environment" />
+        <div class="cam-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+            <circle cx="12" cy="13" r="4"></circle>
+          </svg>
+        </div>
+        <div class="photo-title" id="photoLabel">Tap to Snap or Upload Photo</div>
+        <div class="photo-sub">Auto-scans damage, fixtures & materials</div>
+      </div>
       <img id="preview" alt="Job site preview" />
 
-      <label>4. Speak or Type the Job Notes</label>
-      <button type="button" class="btn btn-mic" id="micBtn">Tap to Speak Job Notes</button>
-      <textarea id="notes" rows="3" placeholder="Example: Replace 30 feet of damaged roof flashing, seal around chimney, haul away old debris. Customer name is John."></textarea>
+      <div class="step-header">
+        <div class="step-label"><span class="step-num">3</span> Voice or Field Notes</div>
+      </div>
+      <button type="button" class="btn btn-mic" id="micBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+          <line x1="12" y1="19" x2="12" y2="23"></line>
+          <line x1="8" y1="23" x2="16" y2="23"></line>
+        </svg>
+        <span id="micLabel">Tap to Speak Job Notes</span>
+      </button>
+      <textarea id="notes" rows="3" placeholder="Speak or type scope: e.g. Replace corroded kitchen P-trap, install new shutoff valve, test for leaks..."></textarea>
 
-      <button type="button" class="btn btn-primary" id="generateBtn">Generate Instant Quote</button>
-      <div class="status" id="status">Building itemized quote...</div>
+      <button type="button" class="btn btn-primary" id="generateBtn">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+        Generate Instant Quote
+      </button>
+      <div class="status" id="status">Analyzing site & pricing Northern VA rates...</div>
     </div>
 
-    <!-- OUTPUT -->
-    <div class="card" id="resultCard" style="display:none;">
-      <label>Ready-to-Send Customer Estimate</label>
-      <div class="quote-box" id="quoteOutput"></div>
-      <button type="button" class="btn btn-copy" id="copyBtn">Copy Quote to Text / Email</button>
+    <!-- CLIENT-READY ESTIMATE CARD -->
+    <div class="card slide-in" id="resultCard" style="display:none;">
+      <div class="step-header">
+        <div class="step-label">
+          <span class="step-num" style="background: linear-gradient(135deg, #10b981, #059669);">★</span>
+          Client-Ready Proposal
+        </div>
+        <span style="font-size: 11px; font-weight: 800; color: var(--accent-emerald);">VERIFIED</span>
+      </div>
+      <div class="quote-sheet" id="quoteOutput"></div>
+      <div class="action-row">
+        <button type="button" class="btn btn-copy" id="copyBtn">Copy for Text / SMS</button>
+        <button type="button" class="btn btn-pdf" id="pdfBtn">Save PDF</button>
+      </div>
     </div>
   </div>
 
   <script>
     const apiKeyInput = document.getElementById("apiKey");
+    const keyDrawer = document.getElementById("keyDrawer");
+    const toggleKeyBtn = document.getElementById("toggleKeyBtn");
+    const keyStatusText = document.getElementById("keyStatusText");
     const photoInput = document.getElementById("photoInput");
+    const photoLabel = document.getElementById("photoLabel");
     const preview = document.getElementById("preview");
     const micBtn = document.getElementById("micBtn");
+    const micLabel = document.getElementById("micLabel");
     const notesInput = document.getElementById("notes");
     const generateBtn = document.getElementById("generateBtn");
     const statusEl = document.getElementById("status");
     const resultCard = document.getElementById("resultCard");
     const quoteOutput = document.getElementById("quoteOutput");
     const copyBtn = document.getElementById("copyBtn");
+    const pdfBtn = document.getElementById("pdfBtn");
 
     let imageDataUrl = null;
 
-    // Load saved key from phone storage
-    apiKeyInput.value = localStorage.getItem("momaiz_groq_key") || "";
-    apiKeyInput.addEventListener("input", () => {
-      localStorage.setItem("momaiz_groq_key", apiKeyInput.value.trim());
+    // Smart API key drawer (stays clean & hidden once saved)
+    const savedKey = localStorage.getItem("momaiz_groq_key") || "";
+    apiKeyInput.value = savedKey;
+    if (!savedKey) {
+      keyDrawer.style.display = "block";
+      keyStatusText.textContent = "Connect Free Groq Key";
+      toggleKeyBtn.textContent = "Hide";
+    }
+
+    toggleKeyBtn.addEventListener("click", () => {
+      const open = keyDrawer.style.display === "block";
+      keyDrawer.style.display = open ? "none" : "block";
+      toggleKeyBtn.textContent = open ? "Edit Key" : "Done";
     });
 
-    // Compress & preview photo for fast upload
+    apiKeyInput.addEventListener("input", () => {
+      const val = apiKeyInput.value.trim();
+      localStorage.setItem("momaiz_groq_key", val);
+      keyStatusText.textContent = val ? "AI Engine Connected" : "Connect Free Groq Key";
+    });
+
+    // Compress & preview photo
     photoInput.addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
+      photoLabel.textContent = "Photo Attached • Tap to Retake";
       const reader = new FileReader();
       reader.onload = () => {
         const img = new Image();
@@ -127,7 +600,7 @@
           canvas.width = w;
           canvas.height = h;
           canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-          imageDataUrl = canvas.toDataURL("image/jpeg", 0.8);
+          imageDataUrl = canvas.toDataURL("image/jpeg", 0.82);
           preview.src = imageDataUrl;
           preview.style.display = "block";
         };
@@ -136,7 +609,7 @@
       reader.readAsDataURL(file);
     });
 
-    // Voice-to-text using built-in phone mic
+    // Built-in iPhone Voice Dictation
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SpeechRecognition) {
       const recognition = new SpeechRecognition();
@@ -145,7 +618,7 @@
 
       micBtn.addEventListener("click", () => {
         micBtn.classList.add("recording");
-        micBtn.textContent = "Listening... Speak now";
+        micLabel.textContent = "Listening... Speak Job Scope";
         recognition.start();
       });
 
@@ -156,42 +629,70 @@
 
       recognition.onend = () => {
         micBtn.classList.remove("recording");
-        micBtn.textContent = "Tap to Speak Job Notes";
+        micLabel.textContent = "Tap to Speak Job Notes";
       };
     } else {
       micBtn.style.display = "none";
     }
 
-    // Generate quote via Groq API
+    // Auto-select active Groq vision or text model
+    async function pickGroqModel(key, hasImage) {
+      try {
+        const res = await fetch("https://api.groq.com/openai/v1/models", {
+          headers: { "Authorization": `Bearer ${key}` }
+        });
+        const data = await res.json();
+        const ids = (data.data || []).map(m => m.id);
+        if (hasImage) {
+          const visionModel = ids.find(id => /vision|llama-4|scout|maverick|qwen.*vl/i.test(id));
+          if (visionModel) return { model: visionModel, supportsVision: true };
+        }
+        const textModel =
+          ids.find(id => /llama-3\.3-70b/i.test(id)) ||
+          ids.find(id => /llama-3\.1-8b/i.test(id)) ||
+          ids.find(id => !/whisper|guard|tts|embed/i.test(id));
+        if (textModel) return { model: textModel, supportsVision: false };
+      } catch (e) {}
+      return { model: "llama-3.3-70b-versatile", supportsVision: false };
+    }
+
+    // Generate Estimate
     generateBtn.addEventListener("click", async () => {
       const key = apiKeyInput.value.trim();
       const trade = document.getElementById("trade").value;
       const company = document.getElementById("companyName").value.trim() || "Our Company";
       const notes = notesInput.value.trim();
 
-      if (!key) return alert("Paste your free Groq API key (gsk_...) in Step 1 first.");
-      if (!notes && !imageDataUrl) return alert("Take a photo or speak/type the job notes first.");
+      if (!key) {
+        keyDrawer.style.display = "block";
+        return alert("Paste your free Groq API key (gsk_...) in the top bar first.");
+      }
+      if (!notes && !imageDataUrl) {
+        return alert("Snap a photo or speak/type the job notes first.");
+      }
 
       statusEl.style.display = "block";
       generateBtn.disabled = true;
 
-      const promptText = `You are an expert ${trade} estimator writing a clean, ready-to-send customer quote on behalf of ${company} in Northern Virginia.
-Based on the contractor's notes${imageDataUrl ? " and the attached job-site photo" : ""}, write a clear, professional itemized estimate.
-Include:
-1. Header with Company Name (${company}) and Date
-2. Brief Scope of Work (what we saw + what we will fix/install)
-3. Itemized Materials & Labor breakdown with realistic Northern Virginia market pricing
-4. Estimated Total Price Range
-5. Clean next-step call to action to approve the job.
-Keep it sharp, readable on a phone text message, with no markdown asterisks (**).
-Contractor notes: "${notes}"`;
-
-      const content = [{ type: "text", text: promptText }];
-      if (imageDataUrl) {
-        content.push({ type: "image_url", image_url: { url: imageDataUrl } });
-      }
-
       try {
+        const picked = await pickGroqModel(key, Boolean(imageDataUrl));
+        const useVision = Boolean(imageDataUrl) && picked.supportsVision;
+
+        const promptText = `You are a senior ${trade} estimator writing a polished, ready-to-send customer proposal on behalf of ${company} in Northern Virginia (Leesburg / Ashburn / Loudoun County).
+Based on the contractor's notes${useVision ? " and the attached job-site photo" : ""}, write a clean, authoritative itemized quote.
+Format cleanly with:
+1. PROPOSAL HEADER: ${company} | ${trade} Estimate | Date: ${new Date().toLocaleDateString()}
+2. SCOPE OF WORK: Clear bullet points of diagnosis and repair/installation steps
+3. ITEMIZED BREAKDOWN: Materials, parts, and licensed labor priced realistically for Northern Virginia
+4. ESTIMATED INVESTMENT: Clear total range
+5. APPROVAL NEXT STEP: Short 1-sentence sign-off call to action.
+Keep it crisp, easy to read on an iPhone screen, with zero markdown asterisks (**).
+Contractor field notes: "${notes || "Inspect and repair issue shown on site."}"`;
+
+        const content = useVision
+          ? [{ type: "text", text: promptText }, { type: "image_url", image_url: { url: imageDataUrl } }]
+          : promptText;
+
         const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
           method: "POST",
           headers: {
@@ -199,9 +700,9 @@ Contractor notes: "${notes}"`;
             "Authorization": `Bearer ${key}`
           },
           body: JSON.stringify({
-            model: "meta-llama/llama-4-scout-17b-16e-instruct",
+            model: picked.model,
             messages: [{ role: "user", content }],
-            temperature: 0.4
+            temperature: 0.35
           })
         });
         const data = await res.json();
@@ -219,12 +720,15 @@ Contractor notes: "${notes}"`;
       }
     });
 
-    // Copy quote to clipboard
+    // Copy to clipboard
     copyBtn.addEventListener("click", () => {
       navigator.clipboard.writeText(quoteOutput.textContent);
-      copyBtn.textContent = "Copied! Ready to Paste & Send";
-      setTimeout(() => (copyBtn.textContent = "Copy Quote to Text / Email"), 2500);
+      copyBtn.textContent = "Copied! Ready to Paste";
+      setTimeout(() => (copyBtn.textContent = "Copy for Text / SMS"), 2400);
     });
+
+    // Save / Print PDF
+    pdfBtn.addEventListener("click", () => window.print());
   </script>
 </body>
 </html>
