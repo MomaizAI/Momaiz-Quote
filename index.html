@@ -5,27 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>Momaiz Quote OS | Momaiz Systems</title>
+  <title>Momaiz Quote</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-base: #eef2f8;
-      --surface: rgba(255, 255, 255, 0.92);
-      --surface-solid: #ffffff;
+      --bg: #f3f5f9;
+      --card: #ffffff;
       --ink: #0f172a;
-      --ink-soft: #475569;
-      --ink-muted: #94a3b8;
-      --primary: #1d4ed8;
-      --primary-light: #3b82f6;
-      --primary-shadow: #1e3a8a;
+      --ink-sub: #64748b;
+      --line: #e2e8f0;
+      --accent: #1d4ed8;
+      --accent-dark: #1e3a8a;
       --gold: #f59e0b;
-      --gold-dark: #b45309;
-      --emerald: #059669;
-      --emerald-dark: #065f46;
-      --danger: #dc2626;
-      --danger-dark: #991b1b;
     }
 
     * {
@@ -37,563 +30,330 @@
     body {
       margin: 0;
       min-height: 100vh;
+      background: radial-gradient(circle at top, #ffffff 0%, #f3f5f9 65%, #e8edf5 100%);
       color: var(--ink);
-      background:
-        radial-gradient(circle at 10% 0%, #ffffff 0%, transparent 45%),
-        radial-gradient(circle at 95% 15%, #dbeafe 0%, transparent 40%),
-        radial-gradient(circle at 50% 100%, #e2e8f0 0%, #eef2f8 70%);
-      padding: 16px 14px 64px;
-      overflow-x: hidden;
+      padding: 18px 16px 60px;
     }
 
-    .app-shell {
-      max-width: 540px;
+    .wrap {
+      max-width: 480px;
       margin: 0 auto;
     }
 
-    /* 3D FLOATING HEADER */
+    /* MINIMALIST HEADER */
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
-      padding: 4px 2px;
+      margin-bottom: 18px;
     }
 
-    .brand-group {
+    .brand {
       display: flex;
       align-items: center;
       gap: 11px;
     }
 
-    .emblem-3d {
-      width: 46px;
-      height: 46px;
-      border-radius: 15px;
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
       background: linear-gradient(145deg, #1e293b 0%, #090d16 100%);
-      box-shadow:
-        0 8px 18px rgba(15, 23, 42, 0.24),
-        0 3px 0 #020617,
-        inset 0 1px 1px rgba(255, 255, 255, 0.3);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.2), 0 2px 0 #020617;
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .emblem-3d:active {
-      transform: scale(0.92) rotate(-4deg);
-    }
-
-    .emblem-3d::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(255,255,255,0.22) 0%, transparent 55%);
-    }
-
-    .emblem-text {
-      font-size: 22px;
       font-weight: 800;
-      background: linear-gradient(180deg, #fde68a 0%, #f59e0b 55%, #d97706 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      letter-spacing: -1px;
+      font-size: 19px;
+      color: #fbbf24;
     }
 
-    .brand-name {
-      font-size: 20px;
+    .title {
+      font-size: 18px;
       font-weight: 800;
-      letter-spacing: -0.6px;
-      line-height: 1.05;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
     }
 
-    .brand-name span {
-      background: linear-gradient(135deg, #1d4ed8, #3b82f6);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .brand-meta {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ink-soft);
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
+    .subtitle {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-sub);
       margin-top: 2px;
     }
 
-    .engine-pill {
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
       background: #ffffff;
-      border: 1px solid #cbd5e1;
-      box-shadow: 0 3px 0 #cbd5e1, 0 6px 14px rgba(15, 23, 42, 0.06);
-      padding: 6px 11px;
-      border-radius: 99px;
-      font-size: 11px;
-      font-weight: 800;
+      border: 1px solid var(--line);
+      box-shadow: 0 2px 0 #cbd5e1, 0 4px 10px rgba(15, 23, 42, 0.04);
       display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      color: var(--ink);
       cursor: pointer;
+      position: relative;
       transition: transform 0.12s ease;
     }
 
-    .engine-pill:active {
+    .icon-btn:active {
       transform: translateY(2px);
-      box-shadow: 0 1px 0 #cbd5e1;
+      box-shadow: none;
     }
 
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
+    .dot-alert {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: #10b981;
-      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
-      animation: dotPulse 2s infinite;
     }
 
-    .pulse-dot.off {
-      background: #f59e0b;
-      animation: none;
-    }
+    .dot-alert.warn { background: #f59e0b; }
 
-    @keyframes dotPulse {
-      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
-      70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-    }
-
-    /* 3D SEGMENTED NAVIGATION BAR */
-    .nav-bar {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr 0.9fr;
-      gap: 6px;
-      background: #dfe6f0;
-      padding: 5px;
-      border-radius: 16px;
-      margin-bottom: 16px;
-      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.08);
-    }
-
-    .nav-btn {
-      border: none;
-      background: transparent;
-      padding: 10px 8px;
-      border-radius: 12px;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--ink-soft);
-      cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-    }
-
-    .nav-btn.active {
-      background: #ffffff;
-      color: var(--ink);
-      box-shadow: 0 3px 0 #cbd5e1, 0 6px 12px rgba(15, 23, 42, 0.08);
-      transform: translateY(-1px);
-    }
-
-    .badge-count {
-      background: #eff6ff;
-      color: var(--primary);
-      padding: 1px 6px;
-      border-radius: 99px;
-      font-size: 10px;
-      font-weight: 800;
-    }
-
-    /* 3D TACTILE CARDS */
-    .card-3d {
-      background: var(--surface);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1.5px solid #ffffff;
-      border-radius: 22px;
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow:
-        0 16px 32px -10px rgba(15, 23, 42, 0.1),
-        0 4px 10px -2px rgba(15, 23, 42, 0.04),
-        0 4px 0 #d5deeb;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-
-    .section-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--ink);
-    }
-
-    .num-pill {
-      width: 22px;
-      height: 22px;
-      border-radius: 7px;
-      background: linear-gradient(135deg, #1d4ed8, #3b82f6);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.35);
-    }
-
-    /* HORIZONTAL NICHE SCROLLER */
-    .niche-strip {
+    /* TOP NICHE STRIP (ONLY PLACE WITH EMOJIS) */
+    .niche-row {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding: 2px 2px 10px;
-      margin-bottom: 10px;
+      padding: 2px 2px 14px;
       scrollbar-width: none;
     }
 
-    .niche-strip::-webkit-scrollbar {
-      display: none;
-    }
+    .niche-row::-webkit-scrollbar { display: none; }
 
-    .niche-chip {
+    .niche-pill {
       flex: 0 0 auto;
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-      box-shadow: 0 3px 0 #cbd5e1;
-      border-radius: 13px;
-      padding: 9px 13px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      box-shadow: 0 2px 0 #cbd5e1;
+      border-radius: 99px;
+      padding: 8px 14px;
       font-size: 12.5px;
-      font-weight: 800;
-      color: var(--ink-soft);
+      font-weight: 700;
+      color: var(--ink-sub);
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: all 0.16s ease;
     }
 
-    .niche-chip:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 #cbd5e1;
-    }
-
-    .niche-chip.selected {
-      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+    .niche-pill.active {
+      background: var(--ink);
       color: #ffffff;
-      border-color: #0f172a;
-      box-shadow: 0 3px 0 #020617, 0 8px 16px rgba(15, 23, 42, 0.2);
-      transform: translateY(-1px);
+      border-color: var(--ink);
+      box-shadow: 0 3px 0 #020617, 0 6px 14px rgba(15, 23, 42, 0.16);
     }
 
-    /* INPUTS WITH TYPING GLOW */
-    .grid-2 {
+    /* MAIN 3D WORKSPACE CARD */
+    .card {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 20px 40px -12px rgba(15, 23, 42, 0.08),
+        0 4px 12px -2px rgba(15, 23, 42, 0.03),
+        0 3px 0 #dde4ee;
+      margin-bottom: 16px;
+    }
+
+    .row-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-    }
-
-    .field-label {
-      display: block;
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--ink-soft);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      margin-bottom: 5px;
+      margin-bottom: 14px;
     }
 
     input[type="text"],
     input[type="password"],
     input[type="number"],
-    textarea,
-    select {
+    textarea {
       width: 100%;
       background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
+      border: 1.5px solid var(--line);
       color: var(--ink);
-      padding: 12px 13px;
-      border-radius: 13px;
+      padding: 13px 14px;
+      border-radius: 14px;
       font-size: 14.5px;
       font-weight: 600;
-      margin-bottom: 13px;
-      box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.04);
-      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.18s ease;
     }
 
-    input:focus, textarea:focus, select:focus {
+    input:focus, textarea:focus {
       outline: none;
       background: #ffffff;
-      border-color: var(--primary-light);
-      transform: translateY(-1px);
-      box-shadow:
-        0 0 0 4px rgba(59, 130, 246, 0.14),
-        0 6px 14px rgba(29, 78, 216, 0.08);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.1);
     }
 
-    textarea.typing-active {
-      border-color: #2563eb;
-      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16);
-    }
-
-    /* PHOTO CAPTURE ZONE */
-    .photo-box {
+    /* CLEAN PHOTO DROPZONE */
+    .photo-trigger {
       position: relative;
-      border: 2px dashed #94a3b8;
-      border-radius: 16px;
-      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
-      padding: 16px;
-      text-align: center;
-      margin-bottom: 14px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .photo-box:active {
-      transform: scale(0.985);
-      border-color: var(--primary);
-      background: #eff6ff;
-    }
-
-    .photo-box input[type="file"] {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      width: 100%;
-      height: 100%;
-      cursor: pointer;
-      margin: 0;
-    }
-
-    .cam-badge {
-      width: 42px;
-      height: 42px;
-      margin: 0 auto 7px;
-      border-radius: 13px;
-      background: #ffffff;
-      box-shadow: 0 4px 0 #cbd5e1, 0 8px 16px rgba(15, 23, 42, 0.08);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--primary);
+      gap: 10px;
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 15px;
+      padding: 15px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.16s ease;
     }
 
-    #previewWrap {
+    .photo-trigger:active {
+      background: #eff6ff;
+      border-color: var(--accent);
+    }
+
+    .photo-trigger input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    #previewBox {
       display: none;
       position: relative;
       margin-bottom: 14px;
     }
 
-    #preview {
+    #previewImg {
       width: 100%;
-      max-height: 220px;
+      max-height: 210px;
       object-fit: cover;
-      border-radius: 15px;
-      border: 2px solid #ffffff;
-      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.15);
+      border-radius: 16px;
       display: block;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
     }
 
-    .remove-photo-btn {
+    .remove-img {
       position: absolute;
       top: 10px;
       right: 10px;
-      background: rgba(15, 23, 42, 0.82);
+      background: rgba(15, 23, 42, 0.8);
       color: #fff;
       border: none;
       border-radius: 99px;
-      padding: 6px 11px;
+      padding: 5px 11px;
       font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    /* QUICK SCOPE PILLS */
-    .quick-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .q-pill {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      color: #1e40af;
-      border-radius: 99px;
-      padding: 5px 10px;
-      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease;
     }
 
-    .q-pill:active {
-      transform: scale(0.92);
-      background: #dbeafe;
+    /* UNIFIED NOTES + MIC COMPOSER */
+    .composer {
+      position: relative;
+      margin-bottom: 16px;
     }
 
-    /* 3D HEAVY BUTTONS & MIC CONTROLS */
-    .btn {
+    .composer textarea {
+      padding-right: 52px;
+      margin: 0;
+      resize: none;
+    }
+
+    .mic-fab {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .mic-fab.recording {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #b91c1c;
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
+      70% { box-shadow: 0 0 0 9px rgba(220, 38, 38, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    }
+
+    /* PRIMARY 3D ACTION BUTTON */
+    .btn-primary {
       width: 100%;
-      padding: 15px 16px;
+      padding: 16px;
       border: none;
-      border-radius: 15px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
       font-size: 15px;
       font-weight: 800;
       letter-spacing: -0.2px;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
+      box-shadow:
+        0 4px 0 var(--accent-dark),
+        0 12px 24px rgba(29, 78, 216, 0.3),
+        inset 0 1px 1px rgba(255, 255, 255, 0.3);
       transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
 
-    .btn-mic {
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      color: var(--ink);
-      border: 1.5px solid #cbd5e1;
-      box-shadow: 0 4px 0 #cbd5e1, 0 8px 16px rgba(15, 23, 42, 0.06);
-      margin-bottom: 11px;
-    }
-
-    .btn-mic:active {
+    .btn-primary:active {
       transform: translateY(3px);
-      box-shadow: 0 1px 0 #cbd5e1;
+      box-shadow: 0 1px 0 var(--accent-dark);
     }
 
-    .btn-mic.recording {
-      background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
-      color: #ffffff;
-      border-color: #b91c1c;
-      box-shadow: 0 4px 0 var(--danger-dark), 0 0 0 5px rgba(239, 68, 68, 0.22);
-    }
+    .btn-primary:disabled { opacity: 0.65; }
 
-    /* LIVE SOUNDWAVE BARS */
-    .wave-bars {
-      display: none;
-      align-items: center;
-      gap: 3px;
-      height: 16px;
-    }
-
-    .btn-mic.recording .wave-bars {
-      display: inline-flex;
-    }
-
-    .wave-bars span {
-      width: 3px;
-      height: 6px;
-      background: #ffffff;
-      border-radius: 99px;
-      animation: eqBounce 0.65s infinite ease-in-out;
-    }
-
-    .wave-bars span:nth-child(2) { animation-delay: 0.15s; }
-    .wave-bars span:nth-child(3) { animation-delay: 0.3s; }
-    .wave-bars span:nth-child(4) { animation-delay: 0.1s; }
-
-    @keyframes eqBounce {
-      0%, 100% { height: 5px; }
-      50% { height: 16px; }
-    }
-
-    .btn-generate {
-      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
-      color: #ffffff;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-      box-shadow:
-        0 5px 0 var(--primary-shadow),
-        0 14px 26px rgba(29, 78, 216, 0.36),
-        inset 0 1px 1px rgba(255, 255, 255, 0.35);
-    }
-
-    .btn-generate:active {
-      transform: translateY(4px);
-      box-shadow: 0 1px 0 var(--primary-shadow), 0 4px 10px rgba(29, 78, 216, 0.3);
-    }
-
-    .btn-generate:disabled {
-      opacity: 0.7;
-      cursor: not-allowed;
-    }
-
-    .notes-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: -8px;
-      margin-bottom: 13px;
-      font-size: 11px;
+    .loading-text {
+      text-align: center;
+      font-size: 12.5px;
       font-weight: 700;
-      color: var(--ink-muted);
+      color: var(--accent);
+      margin-top: 12px;
+      display: none;
     }
 
-    .clear-notes {
-      color: var(--ink-soft);
-      cursor: pointer;
-      text-decoration: underline;
+    /* CLEAN PROPOSAL SHEET */
+    .proposal {
+      border-top: 4px solid var(--gold);
+      padding-top: 14px;
     }
 
-    /* BRANDED PROPOSAL OUTPUT CARD */
-    .proposal-paper {
-      background: #ffffff;
-      border: 1.5px solid #cbd5e1;
-      border-top: 6px solid var(--gold);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.03);
-    }
-
-    .proposal-banner {
+    .prop-head {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      border-bottom: 1.5px solid #e2e8f0;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
+      align-items: baseline;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
     }
 
-    .prop-co {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--ink);
-    }
+    .prop-title { font-size: 16px; font-weight: 800; }
+    .prop-sub { font-size: 11.5px; color: var(--ink-sub); font-weight: 600; margin-top: 2px; }
+    .prop-date { font-size: 11px; font-weight: 700; color: var(--ink-sub); }
 
-    .prop-sub {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--ink-soft);
-      margin-top: 2px;
-    }
-
-    .prop-tag {
-      background: #fef3c7;
-      color: #92400e;
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 4px 8px;
-      border-radius: 7px;
-      text-transform: uppercase;
-    }
-
-    .quote-body {
+    .quote-text {
       white-space: pre-wrap;
       font-size: 14px;
       line-height: 1.62;
@@ -601,442 +361,342 @@
       font-weight: 500;
     }
 
-    .export-grid {
+    .export-row {
       display: grid;
-      grid-template-columns: 1.3fr 1fr 0.9fr;
+      grid-template-columns: 1fr 1fr 1fr;
       gap: 8px;
-      margin-top: 14px;
+      margin-top: 16px;
     }
 
-    .btn-copy {
-      background: linear-gradient(180deg, #10b981 0%, #059669 100%);
-      color: #fff;
-      font-size: 13px;
-      padding: 13px 10px;
-      box-shadow: 0 4px 0 var(--emerald-dark);
-    }
-
-    .btn-share {
-      background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
-      color: #fff;
-      font-size: 13px;
-      padding: 13px 10px;
-      box-shadow: 0 4px 0 var(--primary-shadow);
-    }
-
-    .btn-pdf {
-      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
-      color: #fff;
-      font-size: 13px;
-      padding: 13px 10px;
-      box-shadow: 0 4px 0 #020617;
-    }
-
-    .btn-copy:active, .btn-share:active, .btn-pdf:active {
-      transform: translateY(3px);
-      box-shadow: none;
-    }
-
-    /* HISTORY LIST ITEMS */
-    .history-item {
+    .btn-sec {
+      padding: 12px;
+      border-radius: 13px;
+      border: 1px solid var(--line);
       background: #f8fafc;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 13px;
-      margin-bottom: 10px;
-      cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-
-    .history-item:active {
-      transform: scale(0.985);
-    }
-
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
-
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.99); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .status-bar {
-      text-align: center;
+      color: var(--ink);
       font-size: 13px;
-      font-weight: 800;
-      color: var(--primary);
-      margin-top: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 0 #cbd5e1;
+    }
+
+    .btn-sec:active { transform: translateY(2px); box-shadow: none; }
+
+    /* SLIDE-OVER DRAWERS (PROGRESSIVE DISCLOSURE) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
       display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .sheet {
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 22px;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.25);
+      animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .sheet-title { font-size: 16px; font-weight: 800; }
+
+    .close-btn {
+      background: #f1f5f9;
+      border: none;
+      border-radius: 99px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .field-lbl {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-sub);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 5px;
+    }
+
+    .sheet input { margin-bottom: 12px; }
+
+    .hist-card {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      margin-bottom: 9px;
+      cursor: pointer;
     }
 
     @media print {
       body { background: #fff; padding: 0; }
-      header, .nav-bar, #builderCard, .export-grid { display: none !important; }
-      .card-3d { box-shadow: none; border: none; padding: 0; }
-      .proposal-paper { border: 1px solid #cbd5e1; }
+      header, .niche-row, #mainCard, .export-row { display: none !important; }
+      .card { box-shadow: none; border: none; padding: 0; }
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- HEADER -->
+  <div class="wrap">
+    <!-- CLEAN HEADER -->
     <header>
-      <div class="brand-group">
-        <div class="emblem-3d" id="logoSpin">
-          <span class="emblem-text">M</span>
-        </div>
+      <div class="brand">
+        <div class="logo">M</div>
         <div>
-          <div class="brand-name">MOMAIZ <span>QUOTE OS</span></div>
-          <div class="brand-meta" id="headerCompany">Momaiz Systems • Universal AI</div>
+          <div class="title">Momaiz Quote</div>
+          <div class="subtitle" id="subBrand">Loudoun Pro Trades</div>
         </div>
       </div>
-      <button type="button" class="engine-pill" id="quickKeyBtn">
-        <span class="pulse-dot" id="engineDot"></span>
-        <span id="engineLabel">READY</span>
-      </button>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="openHistoryBtn" title="Saved Quotes">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="openSettingsBtn" title="Brand & Rates">
+          <span class="dot-alert" id="keyDot"></span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
     </header>
 
-    <!-- 3D SEGMENTED TABS -->
-    <div class="nav-bar">
-      <button type="button" class="nav-btn active" data-tab="builderTab">⚡ Quote Builder</button>
-      <button type="button" class="nav-btn" data-tab="brandTab">⚙️ Brand & Rates</button>
-      <button type="button" class="nav-btn" data-tab="historyTab">🗂 Saved <span class="badge-count" id="histCount">0</span></button>
+    <!-- TOP NICHE SELECTOR (ONLY SECTION WITH EMOJIS) -->
+    <div class="niche-row" id="nicheRow">
+      <button type="button" class="niche-pill active" data-niche="Home Trades" data-sub="Plumbing & Drain">🔧 Home Trades</button>
+      <button type="button" class="niche-pill" data-niche="Auto Detailing" data-sub="Full Mobile Detail">🚗 Auto Detailing</button>
+      <button type="button" class="niche-pill" data-niche="Junk & Moving" data-sub="Truckload Hauling">🚚 Junk & Moving</button>
+      <button type="button" class="niche-pill" data-niche="Landscaping" data-sub="Lawn & Hardscape">🌿 Landscaping</button>
+      <button type="button" class="niche-pill" data-niche="Creative & Web" data-sub="Design Package">🎨 Creative & Web</button>
+      <button type="button" class="niche-pill" data-niche="Custom Service" data-sub="General Estimate">✨ Custom</button>
     </div>
 
-    <!-- TAB 1: QUOTE BUILDER -->
-    <div class="tab-panel active" id="builderTab">
-      <div class="card-3d" id="builderCard">
-        <div class="section-head">
-          <div class="section-title"><span class="num-pill">1</span> Select Industry Niche</div>
-          <span style="font-size:11px; font-weight:800; color:var(--primary);" id="activeNicheBadge">Home Trades</span>
-        </div>
+    <!-- SINGLE FOCUSED WORKSPACE -->
+    <div class="card" id="mainCard">
+      <div class="row-2">
+        <input type="text" id="subTrade" value="Plumbing & Drain" placeholder="Specialty" />
+        <input type="text" id="clientName" placeholder="Client name (optional)" />
+      </div>
 
-        <div class="niche-strip" id="nicheStrip">
-          <button type="button" class="niche-chip selected" data-niche="Home Trades">🔧 Home Trades</button>
-          <button type="button" class="niche-chip" data-niche="Auto Detailing">🚗 Auto Detailing</button>
-          <button type="button" class="niche-chip" data-niche="Junk & Moving">🚚 Junk & Moving</button>
-          <button type="button" class="niche-chip" data-niche="Landscaping">🌿 Landscaping</button>
-          <button type="button" class="niche-chip" data-niche="Creative & Design">🎨 Creative / Web</button>
-          <button type="button" class="niche-chip" data-niche="Custom Niche">✨ Custom</button>
-        </div>
+      <div class="photo-trigger" id="photoTrigger">
+        <input type="file" id="photoInput" accept="image/*" capture="environment" />
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+          <circle cx="12" cy="13" r="4"></circle>
+        </svg>
+        <span>Add job-site photo</span>
+      </div>
 
-        <div class="grid-2">
-          <div>
-            <label class="field-label">Specialty / Sub-Trade</label>
-            <input type="text" id="subTrade" value="Plumbing & Drain" placeholder="e.g. HVAC, Ceramic Coating" />
-          </div>
-          <div>
-            <label class="field-label">Client Name (Optional)</label>
-            <input type="text" id="clientName" placeholder="e.g. Sarah Jenkins" />
-          </div>
-        </div>
+      <div id="previewBox">
+        <img id="previewImg" alt="Preview" />
+        <button type="button" class="remove-img" id="removeImgBtn">Remove</button>
+      </div>
 
-        <div class="section-head">
-          <div class="section-title"><span class="num-pill">2</span> Visual Inspection Photo</div>
-          <span style="font-size:11px; font-weight:800; color:var(--ink-muted);">AI VISION</span>
-        </div>
-
-        <div class="photo-box" id="photoBox">
-          <input type="file" id="photoInput" accept="image/*" capture="environment" />
-          <div class="cam-badge">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-              <circle cx="12" cy="13" r="4"></circle>
-            </svg>
-          </div>
-          <div style="font-size:13.5px; font-weight:800;">Snap Photo or Upload Image</div>
-          <div style="font-size:11.5px; color:var(--ink-soft); margin-top:2px;">Detects condition, size, materials & labor needed</div>
-        </div>
-
-        <div id="previewWrap">
-          <img id="preview" alt="Site preview" />
-          <button type="button" class="remove-photo-btn" id="removePhotoBtn">✕ Remove</button>
-        </div>
-
-        <div class="section-head">
-          <div class="section-title"><span class="num-pill">3</span> Voice or Quick Scope</div>
-        </div>
-
-        <div class="quick-pills" id="quickPills"></div>
-
-        <!-- FIXED START / STOP MIC BUTTON -->
-        <button type="button" class="btn btn-mic" id="micBtn">
-          <svg id="micIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <div class="composer">
+        <textarea id="notes" rows="3" placeholder="Describe the job or tap the mic to speak..."></textarea>
+        <button type="button" class="mic-fab" id="micBtn" title="Start or stop voice recording">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
             <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
             <line x1="12" y1="19" x2="12" y2="23"></line>
             <line x1="8" y1="23" x2="16" y2="23"></line>
           </svg>
-          <div class="wave-bars"><span></span><span></span><span></span><span></span></div>
-          <span id="micText">Tap to Speak Job Notes</span>
         </button>
-
-        <textarea id="notes" rows="3" placeholder="Speak or type what needs to be done..."></textarea>
-        <div class="notes-footer">
-          <span id="charCount">0 characters</span>
-          <span class="clear-notes" id="clearNotesBtn">Clear text</span>
-        </div>
-
-        <button type="button" class="btn btn-generate" id="generateBtn">
-          ⚡ Build Branded Estimate
-        </button>
-        <div class="status-bar" id="statusBar">Calculating your rates & drafting proposal...</div>
       </div>
 
-      <!-- RESULT PROPOSAL CARD -->
-      <div class="card-3d" id="resultCard" style="display:none;">
-        <div class="proposal-paper" id="printableProposal">
-          <div class="proposal-banner">
-            <div>
-              <div class="prop-co" id="outCompany">Loudoun Pro Trades</div>
-              <div class="prop-sub" id="outMeta">Licensed & Insured • Northern Virginia</div>
-            </div>
-            <div class="prop-tag" id="outDate">ESTIMATE</div>
-          </div>
-          <div class="quote-body" id="quoteOutput"></div>
-        </div>
-
-        <div class="export-grid">
-          <button type="button" class="btn btn-copy" id="copyBtn">📋 Copy SMS</button>
-          <button type="button" class="btn btn-share" id="shareBtn">📤 Send</button>
-          <button type="button" class="btn btn-pdf" id="pdfBtn">📄 PDF</button>
-        </div>
-      </div>
+      <button type="button" class="btn-primary" id="generateBtn">Generate Estimate</button>
+      <div class="loading-text" id="loadingText">Building itemized proposal...</div>
     </div>
 
-    <!-- TAB 2: BRAND & PRICEBOOK SETTINGS -->
-    <div class="tab-panel" id="brandTab">
-      <div class="card-3d">
-        <div class="section-head">
-          <div class="section-title"><span class="num-pill" style="background:linear-gradient(135deg,#f59e0b,#d97706);">★</span> Custom Brand & Pricebook</div>
+    <!-- STAGED RESULT PROPOSAL -->
+    <div class="card" id="resultCard" style="display:none;">
+      <div class="proposal">
+        <div class="prop-head">
+          <div>
+            <div class="prop-title" id="outCompany">Loudoun Pro Trades</div>
+            <div class="prop-sub" id="outMeta">VA Class A Licensed • (703) 555-0194</div>
+          </div>
+          <div class="prop-date" id="outDate"></div>
         </div>
-        <p style="font-size:12.5px; color:var(--ink-soft); margin-top:0; line-height:1.5;">
-          Set a client's exact company details and rates once. Every generated estimate automatically uses their math and branding.
-        </p>
-
-        <label class="field-label">Business / Brand Name</label>
-        <input type="text" id="cfgCompany" value="Loudoun Pro Trades" />
-
-        <div class="grid-2">
-          <div>
-            <label class="field-label">Business Phone</label>
-            <input type="text" id="cfgPhone" value="(703) 555-0194" />
-          </div>
-          <div>
-            <label class="field-label">License / Credential</label>
-            <input type="text" id="cfgLicense" value="VA Class A Licensed" />
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div>
-            <label class="field-label">Service / Trip Fee ($)</label>
-            <input type="number" id="cfgTripFee" value="95" />
-          </div>
-          <div>
-            <label class="field-label">Hourly Labor Rate ($/hr)</label>
-            <input type="number" id="cfgHourly" value="145" />
-          </div>
-        </div>
-
-        <label class="field-label">Service Area & Warranty / Terms</label>
-        <input type="text" id="cfgTerms" value="Northern Virginia • 1-Year Workmanship Guarantee • Valid 14 Days" />
-
-        <label class="field-label">Groq AI Engine Key (Saved Locally)</label>
-        <input type="password" id="apiKey" placeholder="Paste gsk_... key here" />
-
-        <button type="button" class="btn btn-generate" id="saveBrandBtn">💾 Save Client Setup</button>
+        <div class="quote-text" id="quoteOutput"></div>
       </div>
-    </div>
 
-    <!-- TAB 3: SAVED QUOTE HISTORY -->
-    <div class="tab-panel" id="historyTab">
-      <div class="card-3d">
-        <div class="section-head">
-          <div class="section-title"><span class="num-pill">🗂</span> Recent Estimates</div>
-          <span class="clear-notes" id="clearHistoryBtn" style="font-size:11px; font-weight:700;">Clear All</span>
-        </div>
-        <div id="historyList">
-          <p style="font-size:13px; color:var(--ink-soft);">No saved quotes yet. Generate an estimate and it will automatically save here.</p>
-        </div>
+      <div class="export-row">
+        <button type="button" class="btn-sec" id="copyBtn">Copy Text</button>
+        <button type="button" class="btn-sec" id="shareBtn">Share</button>
+        <button type="button" class="btn-sec" id="pdfBtn">Save PDF</button>
       </div>
     </div>
   </div>
 
-  <script>
-    // NICHE PRESETS & QUICK SCOPE CHIPS
-    const NICHES = {
-      "Home Trades": {
-        sub: "Plumbing & Drain",
-        pills: ["+ Diagnostic & Repair", "+ Replace Faulty Part", "+ Emergency Same-Day", "+ Haul Away Old Unit"]
-      },
-      "Auto Detailing": {
-        sub: "Mobile Full Detail",
-        pills: ["+ Full Interior Shampoo", "+ Exterior Wash & Clay", "+ Ceramic Sealant", "+ Pet Hair & Stain Removal"]
-      },
-      "Junk & Moving": {
-        sub: "Full Truckload Hauling",
-        pills: ["+ Half-Truck Load", "+ Full-Truck Load", "+ Heavy Item Lifting", "+ Same-Day Sweep & Clean"]
-      },
-      "Landscaping": {
-        sub: "Lawn & Hardscape Care",
-        pills: ["+ Mulch & Bed Edging", "+ Tree/Shrub Trimming", "+ Seasonal Yard Cleanup", "+ Debris Disposal"]
-      },
-      "Creative & Design": {
-        sub: "Custom Brand & Web",
-        pills: ["+ Full Package Design", "+ 2 Revision Rounds", "+ Rush 48-Hr Delivery", "+ Source Files Included"]
-      },
-      "Custom Niche": {
-        sub: "Custom Service Quote",
-        pills: ["+ Standard Package", "+ Premium Tier", "+ Materials Included", "+ Rush Priority"]
-      }
-    };
+  <!-- HIDDEN DRAWER 1: BRAND & RATES -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div class="sheet-title">Brand & Pricing Setup</div>
+        <button type="button" class="close-btn" id="closeSettingsBtn">Done</button>
+      </div>
 
-    // DOM ELEMENTS
-    const navBtns = document.querySelectorAll(".nav-btn");
-    const tabPanels = document.querySelectorAll(".tab-panel");
-    const nicheChips = document.querySelectorAll(".niche-chip");
-    const activeNicheBadge = document.getElementById("activeNicheBadge");
+      <label class="field-lbl">Business Name</label>
+      <input type="text" id="cfgCompany" value="Loudoun Pro Trades" />
+
+      <div class="row-2" style="margin-bottom:0;">
+        <div>
+          <label class="field-lbl">Phone</label>
+          <input type="text" id="cfgPhone" value="(703) 555-0194" />
+        </div>
+        <div>
+          <label class="field-lbl">License / ID</label>
+          <input type="text" id="cfgLicense" value="VA Class A Licensed" />
+        </div>
+      </div>
+
+      <div class="row-2" style="margin-bottom:0;">
+        <div>
+          <label class="field-lbl">Base / Trip Fee ($)</label>
+          <input type="number" id="cfgTrip" value="95" />
+        </div>
+        <div>
+          <label class="field-lbl">Hourly Rate ($/hr)</label>
+          <input type="number" id="cfgHourly" value="145" />
+        </div>
+      </div>
+
+      <label class="field-lbl">Warranty & Terms</label>
+      <input type="text" id="cfgTerms" value="Northern Virginia • 1-Year Workmanship Guarantee" />
+
+      <label class="field-lbl">Groq API Key</label>
+      <input type="password" id="apiKey" placeholder="Paste gsk_... key" />
+
+      <button type="button" class="btn-primary" id="saveSettingsBtn">Save Settings</button>
+    </div>
+  </div>
+
+  <!-- HIDDEN DRAWER 2: SAVED HISTORY -->
+  <div class="modal-backdrop" id="historyModal">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div class="sheet-title">Saved Quotes</div>
+        <button type="button" class="close-btn" id="closeHistoryBtn">Close</button>
+      </div>
+      <div id="historyContainer"></div>
+    </div>
+  </div>
+
+  <script>
+    const nichePills = document.querySelectorAll(".niche-pill");
     const subTradeInput = document.getElementById("subTrade");
     const clientNameInput = document.getElementById("clientName");
-    const quickPillsWrap = document.getElementById("quickPills");
     const photoInput = document.getElementById("photoInput");
-    const photoBox = document.getElementById("photoBox");
-    const previewWrap = document.getElementById("previewWrap");
-    const previewImg = document.getElementById("preview");
-    const removePhotoBtn = document.getElementById("removePhotoBtn");
-    const micBtn = document.getElementById("micBtn");
-    const micText = document.getElementById("micText");
+    const photoTrigger = document.getElementById("photoTrigger");
+    const previewBox = document.getElementById("previewBox");
+    const previewImg = document.getElementById("previewImg");
+    const removeImgBtn = document.getElementById("removeImgBtn");
     const notesInput = document.getElementById("notes");
-    const charCount = document.getElementById("charCount");
-    const clearNotesBtn = document.getElementById("clearNotesBtn");
+    const micBtn = document.getElementById("micBtn");
     const generateBtn = document.getElementById("generateBtn");
-    const statusBar = document.getElementById("statusBar");
+    const loadingText = document.getElementById("loadingText");
     const resultCard = document.getElementById("resultCard");
     const quoteOutput = document.getElementById("quoteOutput");
 
-    // SETTINGS ELEMENTS
+    const settingsModal = document.getElementById("settingsModal");
+    const historyModal = document.getElementById("historyModal");
+    const keyDot = document.getElementById("keyDot");
+    const subBrand = document.getElementById("subBrand");
+
     const cfgCompany = document.getElementById("cfgCompany");
     const cfgPhone = document.getElementById("cfgPhone");
     const cfgLicense = document.getElementById("cfgLicense");
-    const cfgTripFee = document.getElementById("cfgTripFee");
+    const cfgTrip = document.getElementById("cfgTrip");
     const cfgHourly = document.getElementById("cfgHourly");
     const cfgTerms = document.getElementById("cfgTerms");
     const apiKeyInput = document.getElementById("apiKey");
-    const saveBrandBtn = document.getElementById("saveBrandBtn");
-    const headerCompany = document.getElementById("headerCompany");
-    const engineDot = document.getElementById("engineDot");
-    const engineLabel = document.getElementById("engineLabel");
-    const quickKeyBtn = document.getElementById("quickKeyBtn");
 
     let currentNiche = "Home Trades";
     let imageDataUrl = null;
     let isRecording = false;
     let recognition = null;
 
-    // RENDER QUICK SCOPE CHIPS
-    function renderQuickPills(nicheName) {
-      const data = NICHES[nicheName] || NICHES["Home Trades"];
-      quickPillsWrap.innerHTML = "";
-      data.pills.forEach(text => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "q-pill";
-        btn.textContent = text;
-        btn.addEventListener("click", () => {
-          const clean = text.replace(/^\+\s*/, "");
-          notesInput.value = notesInput.value ? `${notesInput.value.trim()}, ${clean}` : clean;
-          updateCharCount();
-          notesInput.classList.add("typing-active");
-          setTimeout(() => notesInput.classList.remove("typing-active"), 400);
-        });
-        quickPillsWrap.appendChild(btn);
-      });
-    }
-
     // NICHE SWITCHER
-    nicheChips.forEach(chip => {
-      chip.addEventListener("click", () => {
-        nicheChips.forEach(c => c.classList.remove("selected"));
-        chip.classList.add("selected");
-        currentNiche = chip.dataset.niche;
-        activeNicheBadge.textContent = currentNiche;
-        subTradeInput.value = NICHES[currentNiche].sub;
-        renderQuickPills(currentNiche);
+    nichePills.forEach(pill => {
+      pill.addEventListener("click", () => {
+        nichePills.forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        currentNiche = pill.dataset.niche;
+        subTradeInput.value = pill.dataset.sub;
       });
     });
 
-    renderQuickPills(currentNiche);
+    // DRAWERS
+    document.getElementById("openSettingsBtn").addEventListener("click", () => settingsModal.classList.add("open"));
+    document.getElementById("closeSettingsBtn").addEventListener("click", () => settingsModal.classList.remove("open"));
+    document.getElementById("openHistoryBtn").addEventListener("click", () => {
+      renderHistory();
+      historyModal.classList.add("open");
+    });
+    document.getElementById("closeHistoryBtn").addEventListener("click", () => historyModal.classList.remove("open"));
 
-    // TAB NAVIGATION
-    function switchTab(tabId) {
-      navBtns.forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
-      tabPanels.forEach(p => p.classList.toggle("active", p.id === tabId));
-    }
-
-    navBtns.forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
-    quickKeyBtn.addEventListener("click", () => switchTab("brandTab"));
-
-    // LOAD SAVED BRAND PROFILE & KEY
-    function loadSettings() {
-      const saved = JSON.parse(localStorage.getItem("momaiz_brand_cfg") || "null");
-      if (saved) {
-        cfgCompany.value = saved.company || "Loudoun Pro Trades";
-        cfgPhone.value = saved.phone || "(703) 555-0194";
-        cfgLicense.value = saved.license || "VA Class A Licensed";
-        cfgTripFee.value = saved.tripFee || "95";
-        cfgHourly.value = saved.hourly || "145";
-        cfgTerms.value = saved.terms || "Northern Virginia • 1-Year Workmanship Guarantee";
+    // LOAD & SAVE BRAND SETTINGS
+    function loadBrand() {
+      const cfg = JSON.parse(localStorage.getItem("momaiz_brand_cfg") || "null");
+      if (cfg) {
+        cfgCompany.value = cfg.company || "Loudoun Pro Trades";
+        cfgPhone.value = cfg.phone || "(703) 555-0194";
+        cfgLicense.value = cfg.license || "VA Class A Licensed";
+        cfgTrip.value = cfg.tripFee || "95";
+        cfgHourly.value = cfg.hourly || "145";
+        cfgTerms.value = cfg.terms || "Northern Virginia • 1-Year Workmanship Guarantee";
       }
       const key = localStorage.getItem("momaiz_groq_key") || "";
       apiKeyInput.value = key;
-      headerCompany.textContent = `${cfgCompany.value} • Field OS`;
-      if (key) {
-        engineDot.classList.remove("off");
-        engineLabel.textContent = "ACTIVE";
-      } else {
-        engineDot.classList.add("off");
-        engineLabel.textContent = "ADD KEY";
-      }
+      subBrand.textContent = cfgCompany.value;
+      keyDot.classList.toggle("warn", !key);
     }
 
-    saveBrandBtn.addEventListener("click", () => {
+    document.getElementById("saveSettingsBtn").addEventListener("click", () => {
       localStorage.setItem("momaiz_brand_cfg", JSON.stringify({
         company: cfgCompany.value.trim(),
         phone: cfgPhone.value.trim(),
         license: cfgLicense.value.trim(),
-        tripFee: cfgTripFee.value.trim(),
+        tripFee: cfgTrip.value.trim(),
         hourly: cfgHourly.value.trim(),
         terms: cfgTerms.value.trim()
       }));
       localStorage.setItem("momaiz_groq_key", apiKeyInput.value.trim());
-      loadSettings();
-      saveBrandBtn.textContent = "✓ Saved & Applied!";
-      setTimeout(() => {
-        saveBrandBtn.textContent = "💾 Save Client Setup";
-        switchTab("builderTab");
-      }, 900);
+      loadBrand();
+      settingsModal.classList.remove("open");
     });
 
-    loadSettings();
+    loadBrand();
 
-    // TYPING PULSE & COUNTER
-    function updateCharCount() {
-      charCount.textContent = `${notesInput.value.length} characters`;
-    }
-    notesInput.addEventListener("input", () => {
-      updateCharCount();
-      notesInput.classList.add("typing-active");
-      clearTimeout(window._typeTimer);
-      window._typeTimer = setTimeout(() => notesInput.classList.remove("typing-active"), 500);
-    });
-
-    clearNotesBtn.addEventListener("click", () => {
-      notesInput.value = "";
-      updateCharCount();
-    });
-
-    // PHOTO UPLOAD & COMPRESS
+    // PHOTO HANDLING
     photoInput.addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -1056,40 +716,35 @@
           canvas.getContext("2d").drawImage(img, 0, 0, w, h);
           imageDataUrl = canvas.toDataURL("image/jpeg", 0.82);
           previewImg.src = imageDataUrl;
-          previewWrap.style.display = "block";
-          photoBox.style.display = "none";
+          previewBox.style.display = "block";
+          photoTrigger.style.display = "none";
         };
         img.src = reader.result;
       };
       reader.readAsDataURL(file);
     });
 
-    removePhotoBtn.addEventListener("click", () => {
+    removeImgBtn.addEventListener("click", () => {
       imageDataUrl = null;
       photoInput.value = "";
-      previewWrap.style.display = "none";
-      photoBox.style.display = "block";
+      previewBox.style.display = "none";
+      photoTrigger.style.display = "flex";
     });
 
-    // FIXED START / STOP VOICE RECOGNITION
+    // START / STOP VOICE RECORDING
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-
-    function resetMicUI() {
+    function stopMic() {
       isRecording = false;
       micBtn.classList.remove("recording");
-      micText.textContent = "Tap to Speak Job Notes";
     }
 
     if (SpeechRecognition) {
       micBtn.addEventListener("click", () => {
-        // IF ALREADY RECORDING -> HARD STOP IMMEDIATELY
         if (isRecording && recognition) {
           try { recognition.stop(); } catch (e) {}
-          resetMicUI();
+          stopMic();
           return;
         }
-
-        // START NEW RECORDING SESSION
         recognition = new SpeechRecognition();
         recognition.continuous = false;
         recognition.interimResults = false;
@@ -1098,47 +753,38 @@
         recognition.onstart = () => {
           isRecording = true;
           micBtn.classList.add("recording");
-          micText.textContent = "Tap Again to Stop Recording";
         };
-
-        recognition.onresult = (event) => {
-          const transcript = event.results[0][0].transcript;
-          notesInput.value = (notesInput.value + " " + transcript).trim();
-          updateCharCount();
+        recognition.onresult = (e) => {
+          const t = e.results[0][0].transcript;
+          notesInput.value = (notesInput.value + " " + t).trim();
         };
+        recognition.onerror = () => stopMic();
+        recognition.onend = () => stopMic();
 
-        recognition.onerror = () => resetMicUI();
-        recognition.onend = () => resetMicUI();
-
-        try {
-          recognition.start();
-        } catch (err) {
-          resetMicUI();
-        }
+        try { recognition.start(); } catch (e) { stopMic(); }
       });
     } else {
       micBtn.style.display = "none";
     }
 
-    // HISTORY VAULT
+    // HISTORY RENDER
     function renderHistory() {
       const list = JSON.parse(localStorage.getItem("momaiz_quotes_hist") || "[]");
-      document.getElementById("histCount").textContent = list.length;
-      const container = document.getElementById("historyList");
+      const box = document.getElementById("historyContainer");
       if (!list.length) {
-        container.innerHTML = `<p style="font-size:13px; color:var(--ink-soft);">No saved quotes yet. Generate an estimate and it will automatically save here.</p>`;
+        box.innerHTML = `<p style="font-size:13px; color:var(--ink-sub);">No saved estimates yet.</p>`;
         return;
       }
-      container.innerHTML = "";
-      list.forEach((item) => {
+      box.innerHTML = "";
+      list.forEach(item => {
         const div = document.createElement("div");
-        div.className = "history-item";
+        div.className = "hist-card";
         div.innerHTML = `
-          <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800; color:var(--ink);">
+          <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700;">
             <span>${item.title}</span>
-            <span style="color:var(--primary);">${item.date}</span>
+            <span style="color:var(--ink-sub); font-size:11.5px;">${item.date}</span>
           </div>
-          <div style="font-size:12px; color:var(--ink-soft); margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+          <div style="font-size:12px; color:var(--ink-sub); margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
             ${item.preview}
           </div>
         `;
@@ -1148,22 +794,14 @@
           document.getElementById("outDate").textContent = item.date;
           quoteOutput.textContent = item.fullText;
           resultCard.style.display = "block";
-          switchTab("builderTab");
-          resultCard.scrollIntoView({ behavior: "smooth" });
+          historyModal.classList.remove("open");
         });
-        container.appendChild(div);
+        box.appendChild(div);
       });
     }
 
-    document.getElementById("clearHistoryBtn").addEventListener("click", () => {
-      localStorage.removeItem("momaiz_quotes_hist");
-      renderHistory();
-    });
-
-    renderHistory();
-
-    // AUTO-SELECT ACTIVE GROQ MODEL
-    async function pickGroqModel(key, hasImage) {
+    // PICK GROQ MODEL
+    async function pickModel(key, hasImage) {
       try {
         const res = await fetch("https://api.groq.com/openai/v1/models", {
           headers: { "Authorization": `Bearer ${key}` }
@@ -1183,62 +821,62 @@
       return { model: "llama-3.3-70b-versatile", supportsVision: false };
     }
 
-    // GENERATE BRANDED ESTIMATE
+    // GENERATE QUOTE
     generateBtn.addEventListener("click", async () => {
       if (isRecording && recognition) {
         try { recognition.stop(); } catch (e) {}
-        resetMicUI();
+        stopMic();
       }
 
       const key = apiKeyInput.value.trim();
       if (!key) {
-        switchTab("brandTab");
-        return alert("Paste your free Groq API key (gsk_...) in Brand & Rates first.");
+        settingsModal.classList.add("open");
+        return;
       }
 
       const subTrade = subTradeInput.value.trim() || currentNiche;
       const client = clientNameInput.value.trim();
       const notes = notesInput.value.trim();
       if (!notes && !imageDataUrl) {
-        return alert("Snap a photo or speak/type the job scope first.");
+        alert("Add a photo or describe the job first.");
+        return;
       }
 
       const company = cfgCompany.value.trim() || "Momaiz Pro Services";
       const phone = cfgPhone.value.trim();
       const license = cfgLicense.value.trim();
-      const tripFee = cfgTripFee.value.trim() || "95";
+      const trip = cfgTrip.value.trim() || "95";
       const hourly = cfgHourly.value.trim() || "145";
       const terms = cfgTerms.value.trim();
-      const todayStr = new Date().toLocaleDateString();
+      const today = new Date().toLocaleDateString();
 
-      statusBar.style.display = "block";
+      loadingText.style.display = "block";
       generateBtn.disabled = true;
 
       try {
-        const picked = await pickGroqModel(key, Boolean(imageDataUrl));
+        const picked = await pickModel(key, Boolean(imageDataUrl));
         const useVision = Boolean(imageDataUrl) && picked.supportsVision;
 
-        const promptText = `You are the senior estimator for "${company}" (${currentNiche} - ${subTrade}).
-Client Name: ${client || "Valued Customer"}
-Company Pricing Rules (MUST USE THESE EXACT RATES):
-- Base Service / Diagnostic / Setup Fee: $${tripFee}
+        const prompt = `You are the lead estimator for "${company}" (${currentNiche} - ${subTrade}).
+Client: ${client || "Valued Customer"}
+Pricing Rules:
+- Base Service / Setup Fee: $${trip}
 - Standard Labor Rate: $${hourly}/hour
-- Terms & Guarantee: ${terms}
+- Terms: ${terms}
 
-Based on the field notes${useVision ? " and the attached photo" : ""}, generate a crisp, formal, client-ready estimate.
-Include these exact sections:
-1. PREPARED FOR: ${client || "Property / Vehicle Owner"} | Date: ${todayStr}
-2. ASSESSMENT & SCOPE OF WORK: Bullet points explaining what is needed and exact steps
-3. ITEMIZED PRICING BREAKDOWN: Line items showing Base/Trip Fee ($${tripFee}), Labor at $${hourly}/hr, and Materials/Package costs
-4. TOTAL ESTIMATED INVESTMENT: Clear price range
-5. TERMS & APPROVAL: "${terms}" + short call to action to reply APPROVE or call ${phone}.
+Based on the notes${useVision ? " and attached job photo" : ""}, write a clean, authoritative itemized proposal with:
+1. PREPARED FOR: ${client || "Customer"}
+2. SCOPE OF WORK: Clear bullet points of findings and work to be performed
+3. ITEMIZED PRICING: Base fee ($${trip}), Labor ($${hourly}/hr), and Materials/Package breakdown
+4. ESTIMATED TOTAL: Clear price range
+5. NEXT STEP: Reply APPROVE to schedule or call ${phone}.
 
-Rules: Zero markdown asterisks (**), clean spacing for SMS or PDF, authoritative and trustworthy tone.
-Field Notes: "${notes || "Inspect attached photo and prepare standard service estimate."}"`;
+No markdown asterisks (**). Clean, executive formatting.
+Notes: "${notes || "Inspect attached site photo and prepare standard estimate."}"`;
 
         const content = useVision
-          ? [{ type: "text", text: promptText }, { type: "image_url", image_url: { url: imageDataUrl } }]
-          : promptText;
+          ? [{ type: "text", text: prompt }, { type: "image_url", image_url: { url: imageDataUrl } }]
+          : prompt;
 
         const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
           method: "POST",
@@ -1257,52 +895,49 @@ Field Notes: "${notes || "Inspect attached photo and prepare standard service es
         if (data.error) throw new Error(data.error.message);
 
         const text = data.choices?.[0]?.message?.content || "No estimate generated.";
-        const metaLine = `${license}${phone ? " • " + phone : ""}`;
+        const meta = `${license}${phone ? " • " + phone : ""}`;
 
         document.getElementById("outCompany").textContent = company;
-        document.getElementById("outMeta").textContent = metaLine;
-        document.getElementById("outDate").textContent = todayStr;
+        document.getElementById("outMeta").textContent = meta;
+        document.getElementById("outDate").textContent = today;
         quoteOutput.textContent = text;
 
         resultCard.style.display = "block";
         resultCard.scrollIntoView({ behavior: "smooth" });
 
-        // Save to local history
         const hist = JSON.parse(localStorage.getItem("momaiz_quotes_hist") || "[]");
         hist.unshift({
-          title: `${client || subTrade} (${currentNiche})`,
-          date: todayStr,
+          title: client || subTrade,
+          date: today,
           company,
-          meta: metaLine,
-          preview: text.slice(0, 85).replace(/\n/g, " "),
+          meta,
+          preview: text.slice(0, 80).replace(/\n/g, " "),
           fullText: text
         });
-        localStorage.setItem("momaiz_quotes_hist", JSON.stringify(hist.slice(0, 25)));
-        renderHistory();
+        localStorage.setItem("momaiz_quotes_hist", JSON.stringify(hist.slice(0, 20)));
       } catch (err) {
         alert("Error: " + err.message);
       } finally {
-        statusBar.style.display = "none";
+        loadingText.style.display = "none";
         generateBtn.disabled = false;
       }
     });
 
-    // EXPORT ACTIONS
+    // EXPORT BUTTONS
     document.getElementById("copyBtn").addEventListener("click", () => {
       const full = `${document.getElementById("outCompany").textContent}\n${document.getElementById("outMeta").textContent}\n\n${quoteOutput.textContent}`;
       navigator.clipboard.writeText(full);
-      const btn = document.getElementById("copyBtn");
-      btn.textContent = "✓ Copied!";
-      setTimeout(() => (btn.textContent = "📋 Copy SMS"), 2200);
+      const b = document.getElementById("copyBtn");
+      b.textContent = "Copied";
+      setTimeout(() => (b.textContent = "Copy Text"), 2000);
     });
 
     document.getElementById("shareBtn").addEventListener("click", async () => {
       const full = `${document.getElementById("outCompany").textContent}\n${document.getElementById("outMeta").textContent}\n\n${quoteOutput.textContent}`;
       if (navigator.share) {
-        try { await navigator.share({ title: "Estimate Proposal", text: full }); } catch (e) {}
+        try { await navigator.share({ title: "Estimate", text: full }); } catch (e) {}
       } else {
         navigator.clipboard.writeText(full);
-        alert("Proposal copied to clipboard—paste it into Messages or Mail.");
       }
     });
 
