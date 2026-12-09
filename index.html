@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Momaiz Quote | Momaiz Systems</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: #0b0f17; color: #f1f5f9; padding: 16px; }
+    .container { max-width: 520px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .brand { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; color: #ffffff; }
+    .brand span { color: #38bdf8; }
+    .tag { font-size: 11px; background: #1e293b; color: #94a3b8; padding: 4px 8px; border-radius: 6px; font-weight: 600; }
+    .card { background: #131a26; border: 1px solid #1e293b; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: #94a3b8; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+    input, textarea, select {
+      width: 100%; background: #0b0f17; border: 1px solid #334155; color: #fff;
+      padding: 12px; border-radius: 10px; font-size: 15px; margin-bottom: 12px;
+    }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: #38bdf8; }
+    .row { display: flex; gap: 10px; }
+    .btn {
+      width: 100%; padding: 14px; border: none; border-radius: 10px; font-size: 15px;
+      font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-primary { background: #0284c7; color: #fff; }
+    .btn-primary:active { background: #0369a1; }
+    .btn-mic { background: #1e293b; color: #38bdf8; border: 1px solid #334155; margin-bottom: 12px; }
+    .btn-mic.recording { background: #7f1d1d; color: #fca5a5; border-color: #ef4444; }
+    .btn-copy { background: #10b981; color: #052e16; margin-top: 12px; }
+    #preview { width: 100%; max-height: 220px; object-fit: cover; border-radius: 10px; display: none; margin-bottom: 12px; border: 1px solid #334155; }
+    .quote-box {
+      background: #0b0f17; border: 1px solid #334155; border-radius: 10px; padding: 14px;
+      white-space: pre-wrap; font-size: 14px; line-height: 1.55; color: #e2e8f0;
+    }
+    .status { font-size: 13px; color: #38bdf8; text-align: center; margin: 8px 0; display: none; }
+    .small-note { font-size: 11px; color: #64748b; margin-top: -6px; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="brand">MOMAIZ <span>QUOTE</span></div>
+        <div style="font-size: 11px; color: #64748b;">by Momaiz Systems</div>
+      </div>
+      <div class="tag">10-SEC FIELD AI</div>
+    </header>
+
+    <!-- API KEY SETUP -->
+    <div class="card">
+      <label>1. Free Groq AI Key (Saved Only on Your Phone)</label>
+      <input type="password" id="apiKey" placeholder="Paste your gsk_... key here once" />
+      <div class="small-note">Get yours free at console.groq.com</div>
+    </div>
+
+    <!-- JOB DETAILS -->
+    <div class="card">
+      <label>2. Trade & Company Name</label>
+      <div class="row">
+        <select id="trade">
+          <option value="Roofing">Roofing</option>
+          <option value="HVAC">HVAC</option>
+          <option value="Plumbing">Plumbing</option>
+          <option value="Remodeling">Remodeling</option>
+          <option value="Landscaping">Landscaping</option>
+        </select>
+        <input type="text" id="companyName" placeholder="Client Company Name" value="Loudoun Pro Trades" />
+      </div>
+
+      <label>3. Snap Job-Site Photo (Optional)</label>
+      <input type="file" id="photoInput" accept="image/*" capture="environment" />
+      <img id="preview" alt="Job site preview" />
+
+      <label>4. Speak or Type the Job Notes</label>
+      <button type="button" class="btn btn-mic" id="micBtn">Tap to Speak Job Notes</button>
+      <textarea id="notes" rows="3" placeholder="Example: Replace 30 feet of damaged roof flashing, seal around chimney, haul away old debris. Customer name is John."></textarea>
+
+      <button type="button" class="btn btn-primary" id="generateBtn">Generate Instant Quote</button>
+      <div class="status" id="status">Building itemized quote...</div>
+    </div>
+
+    <!-- OUTPUT -->
+    <div class="card" id="resultCard" style="display:none;">
+      <label>Ready-to-Send Customer Estimate</label>
+      <div class="quote-box" id="quoteOutput"></div>
+      <button type="button" class="btn btn-copy" id="copyBtn">Copy Quote to Text / Email</button>
+    </div>
+  </div>
+
+  <script>
+    const apiKeyInput = document.getElementById("apiKey");
+    const photoInput = document.getElementById("photoInput");
+    const preview = document.getElementById("preview");
+    const micBtn = document.getElementById("micBtn");
+    const notesInput = document.getElementById("notes");
+    const generateBtn = document.getElementById("generateBtn");
+    const statusEl = document.getElementById("status");
+    const resultCard = document.getElementById("resultCard");
+    const quoteOutput = document.getElementById("quoteOutput");
+    const copyBtn = document.getElementById("copyBtn");
+
+    let imageDataUrl = null;
+
+    // Load saved key from phone storage
+    apiKeyInput.value = localStorage.getItem("momaiz_groq_key") || "";
+    apiKeyInput.addEventListener("input", () => {
+      localStorage.setItem("momaiz_groq_key", apiKeyInput.value.trim());
+    });
+
+    // Compress & preview photo for fast upload
+    photoInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const maxDim = 1024;
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else { w = Math.round(w * maxDim / h); h = maxDim; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          imageDataUrl = canvas.toDataURL("image/jpeg", 0.8);
+          preview.src = imageDataUrl;
+          preview.style.display = "block";
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Voice-to-text using built-in phone mic
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRecognition) {
+      const recognition = new SpeechRecognition();
+      recognition.continuous = false;
+      recognition.lang = "en-US";
+
+      micBtn.addEventListener("click", () => {
+        micBtn.classList.add("recording");
+        micBtn.textContent = "Listening... Speak now";
+        recognition.start();
+      });
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        notesInput.value = (notesInput.value + " " + transcript).trim();
+      };
+
+      recognition.onend = () => {
+        micBtn.classList.remove("recording");
+        micBtn.textContent = "Tap to Speak Job Notes";
+      };
+    } else {
+      micBtn.style.display = "none";
+    }
+
+    // Generate quote via Groq API
+    generateBtn.addEventListener("click", async () => {
+      const key = apiKeyInput.value.trim();
+      const trade = document.getElementById("trade").value;
+      const company = document.getElementById("companyName").value.trim() || "Our Company";
+      const notes = notesInput.value.trim();
+
+      if (!key) return alert("Paste your free Groq API key (gsk_...) in Step 1 first.");
+      if (!notes && !imageDataUrl) return alert("Take a photo or speak/type the job notes first.");
+
+      statusEl.style.display = "block";
+      generateBtn.disabled = true;
+
+      const promptText = `You are an expert ${trade} estimator writing a clean, ready-to-send customer quote on behalf of ${company} in Northern Virginia.
+Based on the contractor's notes${imageDataUrl ? " and the attached job-site photo" : ""}, write a clear, professional itemized estimate.
+Include:
+1. Header with Company Name (${company}) and Date
+2. Brief Scope of Work (what we saw + what we will fix/install)
+3. Itemized Materials & Labor breakdown with realistic Northern Virginia market pricing
+4. Estimated Total Price Range
+5. Clean next-step call to action to approve the job.
+Keep it sharp, readable on a phone text message, with no markdown asterisks (**).
+Contractor notes: "${notes}"`;
+
+      const content = [{ type: "text", text: promptText }];
+      if (imageDataUrl) {
+        content.push({ type: "image_url", image_url: { url: imageDataUrl } });
+      }
+
+      try {
+        const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${key}`
+          },
+          body: JSON.stringify({
+            model: "meta-llama/llama-4-scout-17b-16e-instruct",
+            messages: [{ role: "user", content }],
+            temperature: 0.4
+          })
+        });
+        const data = await res.json();
+        if (data.error) throw new Error(data.error.message);
+
+        const text = data.choices?.[0]?.message?.content || "No response generated.";
+        quoteOutput.textContent = text;
+        resultCard.style.display = "block";
+        resultCard.scrollIntoView({ behavior: "smooth" });
+      } catch (err) {
+        alert("Error: " + err.message);
+      } finally {
+        statusEl.style.display = "none";
+        generateBtn.disabled = false;
+      }
+    });
+
+    // Copy quote to clipboard
+    copyBtn.addEventListener("click", () => {
+      navigator.clipboard.writeText(quoteOutput.textContent);
+      copyBtn.textContent = "Copied! Ready to Paste & Send";
+      setTimeout(() => (copyBtn.textContent = "Copy Quote to Text / Email"), 2500);
+    });
+  </script>
+</body>
+</html>
